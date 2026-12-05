@@ -19,3 +19,7 @@
 "arXiv":
   color: "#b31b1b"
   url: https://arxiv.org/
+
+"3DV":
+  color: "#e07b00"
+  url: https://3dvconf.github.io/
