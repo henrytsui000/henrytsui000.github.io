@@ -84,6 +84,13 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Install ImageMagick 🖼️
+        # ubuntu-24.04 runners no longer ship ImageMagick; without it
+        # jekyll-imagemagick silently skips generating the responsive .webp
+        # files that every <picture> srcset points to, so images 404.
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
       - name: Install and Build 🔧
         run: |
           pip3 install --upgrade nbconvert
