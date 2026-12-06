@@ -764,7 +764,23 @@ footer.sticky-bottom {
         }
       }
 
-      abbr.venue-badge {
+      a.award-badge {
+    display: inline-block;
+    background-color: #c9a227;
+    color: #fff !important;
+    font-size: 0.85em;
+    font-weight: bold;
+    font-style: normal;
+    padding: 0.3em 0.6em;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+    cursor: pointer;
+    &:hover {
+      background-color: #b08c1c;
+      text-decoration: none;
+    }
+  }
+  abbr.venue-badge {
         display: inline-block;
         background-color: var(--global-theme-color);
         color: white;
