@@ -69,13 +69,13 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">preprints</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Preprints</a>
       </h2>
       <div class="publications">
         {% bibliography --group_by none --query @*[selected=true && abbr=arXiv]* %}
       </div>
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">publications</a>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
       </h2>
       <div class="publications">
         {% bibliography --group_by none --query @*[selected=true && abbr!=arXiv]* %}

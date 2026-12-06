@@ -749,6 +749,26 @@ footer.sticky-bottom {
         font-weight: bolder;
       }
 
+      abbr.venue-badge {
+        display: inline-block;
+        background-color: var(--global-theme-color);
+        color: white;
+        font-size: 0.85em;
+        font-style: normal;
+        min-width: 4rem;
+        padding: 0.3em 0.6em;
+        margin-right: 0.4rem;
+        vertical-align: middle;
+
+        a {
+          color: white;
+
+          &:hover {
+            text-decoration: none;
+          }
+        }
+      }
+
       .author {
         a {
           border-bottom: 1px dashed var(--global-theme-color);
@@ -792,7 +812,16 @@ footer.sticky-bottom {
           }
         }
         a.award.btn {
-          border-color: var(--global-highlight-color);
+          color: #fff;
+          background-color: #c9a227;
+          border-color: #c9a227;
+          font-weight: bold;
+
+          &:hover {
+            color: #fff;
+            background-color: #b08c1c;
+            border-color: #b08c1c;
+          }
         }
       }
 
