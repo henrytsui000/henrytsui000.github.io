@@ -749,6 +749,21 @@ footer.sticky-bottom {
         font-weight: bolder;
       }
 
+      // Spread title / authors / venue / buttons evenly over the
+      // thumbnail's height (the row stretches both columns to equal height).
+      @media (min-width: 576px) {
+        .bib-entry {
+          display: flex;
+          flex-direction: column;
+        }
+        .entry-main {
+          flex: 1 0 auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-evenly;
+        }
+      }
+
       abbr.venue-badge {
         display: inline-block;
         background-color: var(--global-theme-color);
