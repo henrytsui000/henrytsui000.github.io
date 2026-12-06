@@ -1,183 +1,239 @@
 {
   "basics": {
-    "name": "Hao-Tang Henry Tsui",
-    "label": "Scientist",
-    "image": "",
-    "email": "henrytsui000@gmail.com",
-    "phone": "(+886) 905-060-971",
-    "url": "https://henrytsui000.github.io/",
-    "summary": "A student who is eager to learn, hoping to change the world through Computer Vision.",
-    "location": {
-      "address": "2712 Broadway St",
-      "postalCode": "CA 94115",
-      "city": "San Francisco",
-      "countryCode": "US",
-      "region": "California"
-    },
-    "profiles": [
-      {
-        "network": "Twitter",
-        "username": "AlbertEinstein",
-        "url": "https://twitter.com/AlbertEinstein"
-      }
-    ]
+    "name": "Hao-Tang (Henry) Tsui",
+    "label": "M.S. in Computer Vision, Carnegie Mellon University",
+    "email": "henrytsu@andrew.cmu.edu",
+    "phone": "412-475-6409",
+    "url": "https://henrytsui000.github.io/"
   },
-  "publications": [
-    {
-      "name": "YOLO-RD: Introducing Relevant and Compact Explicit Knowledge to YOLO by Retriever-Dictionary",
-      "publisher": "ICLR",
-      "releaseDate": "2025-04-25",
-      "url": "https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies",
-      "summary": "Proposed Retriever Dictionary to bring dataset information to YOLO improve real-time detection model with low computation cost and widely improved different detection model, DETR and RCNN, with flexibly designed."
-    },
-    {
-      "name": "TrajPrompt: Aligning Color Trajectory with Vision-Language Representations",
-      "publisher": "ECCV",
-      "releaseDate": "2024-07-01",
-      "url": "https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt",
-      "summary": "Introduced vision and language to trajectory prediction task by designing visual and textual prompts to drive the multimodality model."
-    },
-    {
-      "name": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with Large Language Model",
-      "publisher": "under review by ICRA",
-      "releaseDate": "2024-09-25",
-      "url": "https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie",
-      "summary": "Develop an autonomous traffic scene generation system that can generate interactive scenarios by transforming textual descriptions, by employing LLM's understanding, generating, and integrating abilities."
-    }
-  ],
   "education": [
     {
-      "institution": "Technical University of Munich",
-      "location": "Munich, Germany",
-      "url": "https://www.uzh.ch/",
-      "area": "The School of Computation, Information, and Technology",
-      "studyType": "Exchange",
-      "startDate": "2023-04-01",
-      "endDate": "2023-08-31"
+      "institution": "Carnegie Mellon University, School of Computer Science",
+      "location": "Pittsburgh, PA",
+      "url": "https://www.cmu.edu/",
+      "area": "Computer Vision",
+      "studyType": "Master of Science",
+      "endDate": "2026-12",
+      "courses": [
+        "GPA: 4.22/4.33",
+        "Courses: Learning for 3D Vision, Robot Learning, Multimodal Machine Learning"
+      ],
+      "startDate": "2025-08"
     },
     {
       "institution": "National Yang Ming Chiao Tung University",
       "location": "Hsinchu, Taiwan",
-      "url": "https://www.uzh.ch/",
-      "area": "Electronics and Electrical Engineering",
-      "studyType": "Bachelor",
-      "startDate": "2020-09-01",
-      "endDate": "2023-12-31",
-      "score": "4.14/4.3",
-      "courses": ["GPA 4.14/4.3"]
+      "url": "https://www.nycu.edu.tw/nycu/en/index",
+      "area": "Electrical Engineering",
+      "studyType": "Bachelor of Science",
+      "endDate": "2023-12",
+      "courses": [
+        "GPA: 4.14/4.3",
+        "Highest Entrance Scholarship, awarded for ranking first in university admission",
+        "Exchange with the Technical University of Munich, School of CIT"
+      ],
+      "startDate": "2020-09"
     }
   ],
   "work": [
     {
-      "name": "Academia Sinica",
-      "position": "Research Assistant",
-      "url": "https://example.com",
-      "startDate": "2024-02-01",
+      "name": "Carnegie Mellon University",
+      "position": "Student Researcher",
+      "location": "Pittsburgh, PA",
+      "url": "https://www.cmu.edu/",
+      "startDate": "2025-08",
       "endDate": "Present",
-      "summary": "Supervised by Prof. Hong-Yuan Mark Liao. While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.",
-      "highlights": ["YOLO-RD", "YOLO-MIT"]
+      "highlights": [
+        "Video Language Benchmark (Prof. Deva Ramanan): Building a high-quality VideoQA benchmark with rigorous annotations, re-benchmarking existing VLMs, and training models on the curated data.",
+        "Part-aware 3D object generation (Prof. Kris Kitani): Developing part-aware image-to-3D generative models for structured 3D assets, large-scale distributed training pipelines over 240K 3D assets."
+      ]
+    },
+    {
+      "name": "YOLO Lab, Academia Sinica",
+      "position": "Research Assistant",
+      "location": "Taipei, Taiwan",
+      "url": "https://www.iis.sinica.edu.tw/en/index.html",
+      "startDate": "2024-02",
+      "endDate": "2025-08",
+      "summary": "Supervised by Prof. Hong-Yuan Mark Liao.",
+      "highlights": [
+        "YOLOv9: Presenter at ECCV 2024; primary code developer of YOLOv9 under MIT License.",
+        "YOLO-RD: Proposed Retriever-Dictionary module to inject Retrieval-Augmented Generation into detection models. Improved YOLO by 3% with +1% latency; also improved DETR and R-CNN."
+      ]
+    },
+    {
+      "name": "BASIC & AIMM Lab, National Yang Ming Chiao Tung University",
+      "position": "Student Researcher",
+      "location": "Hsinchu, Taiwan",
+      "url": "https://basiclab.lab.nycu.edu.tw/",
+      "startDate": "2021-06",
+      "endDate": "2024-10",
+      "summary": "Supervised by Prof. Hong-Han Shuai.",
+      "highlights": [
+        "Trajectory Prediction: Proposed vision-language prompting for trajectory prediction. Designed the inference stage and implemented the full pipeline, achieving a 35% improvement over prior SOTA.",
+        "Scene Generation: Built a text-to-simulation system using LLMs and CARLA to generate interactive driving scenes, reducing vehicle collision rate by 16%."
+      ]
     }
   ],
-  "interests": [
+  "publications": [
     {
-      "name": "Machine learning",
-      "icon": "fa-solid fa-tag",
-      "keywords": ["Computer Vision", "Multimodality models", "Self-Supervised learning", "Vision-Language Model", "Tracking", "Object detection"]
+      "name": "Auditing VideoQA Benchmarks",
+      "publisher": "Under review at CVPR 2027",
+      "releaseDate": "2026-12",
+      "url": "https://henrytsui000.github.io/AuditVideoQA/",
+      "summary": "Hao-Tang Tsui, Zhiqiu Lin, Isaac Li, Jean de Dieu Nyandwi, Siyuan Cen, Abrar Anwar, Rodolfo Corona, Kewen Wu, Chancharik Mitra and Deva Ramanan."
+    },
+    {
+      "name": "SNAP3D: Physically Grounded 3D Parts for Assembly from a Single Image",
+      "publisher": "3DV 2027",
+      "releaseDate": "2026-12",
+      "url": "https://lucytuan.github.io/SNAP3D/",
+      "summary": "Yu-Rou Tuan, Hao-Tang Tsui, Nicolás Ugrinovic, Kris Kitani and Xiaoxuan Ma."
+    },
+    {
+      "name": "Point2Part: Unified 3D Partitioning from Point Prompts",
+      "publisher": "Under review at ICLR 2027",
+      "releaseDate": "2026-09",
+      "url": "https://henrytsui000.github.io/Point2Part",
+      "summary": "Hao-Tang Tsui, Yu-Rou Tuan, Nicolás Ugrinovic, Takaaki Shiratori, Xiaoxuan Ma and Kris Kitani."
+    },
+    {
+      "name": "Σ StaDy4D: Towards Complete 4D Static-Dynamic Reconstruction with SIGMA",
+      "publisher": "CVPR 2026 Workshop (GenRecon3D), Best Paper",
+      "releaseDate": "2026-06",
+      "url": "https://sigma4reconstruct.github.io/",
+      "summary": "Hao-Tang Tsui, Yu-Rou Tuan, Ethan Lai and Chen-Yu Wang."
+    },
+    {
+      "name": "Traffic Scene Generation from Natural Language Description for Autonomous Vehicles with LLM",
+      "publisher": "CVPR 2026 Workshop",
+      "releaseDate": "2026-06",
+      "url": "https://basiclab.github.io/TTSG/",
+      "summary": "Bo-Kai Ruan, Hao-Tang Tsui, Yung-Hui Li and Hong-Han Shuai."
+    },
+    {
+      "name": "YOLO-RD: Introducing Relevant and Compact Explicit Knowledge to YOLO by Retriever-Dictionary",
+      "publisher": "ICLR 2025",
+      "releaseDate": "2025-04",
+      "url": "https://henrytsui000.github.io/YOLO/RD",
+      "summary": "Hao-Tang Tsui, Chien-Yao Wang and Hong-Yuan Mark Liao."
+    },
+    {
+      "name": "TrajPrompt: Aligning Color Trajectory with Vision-Language Representations",
+      "publisher": "ECCV 2024",
+      "releaseDate": "2024-10",
+      "url": "https://trajprompt.github.io/",
+      "summary": "Li-Wu Tsao, Hao-Tang Tsui, Yu-Rou Tuan, Pei-Chi Chen, Kuan-Lin Wang, Jhih-Ciang Wu, Hong-Han Shuai and Wen-Huang Cheng."
+    }
+  ],
+  "projects": [
+    {
+      "name": "YOLO (MIT License), Primary developer",
+      "url": "https://github.com/MultimediaTechLab/YOLO",
+      "highlights": [
+        "Led development of YOLO from scratch under the MIT License, including full-stack support: configuration, data processing, distributed training, inference, hardware acceleration, and testing, with software engineering practices.",
+        "Authored over 95% of the codebase. Adopted by at least two companies; 200+ forks, 1,700+ stars."
+      ]
+    },
+    {
+      "name": "Medical Entrepreneurship Team, Co-founder & Developer",
+      "highlights": [
+        "Developed a federated learning and time series model to safeguard medical privacy to predict acute sepsis, collaborating with the NYCU Digital Medicine Research Center and Veterans General Hospital.",
+        "Improved the traditional medical consultation system by cooperating with doctors to improve UI/UX; optimized the internal structure of the system and reduced the burden of data collection.",
+        "Secured more than $140K USD in funding for research and entrepreneurship."
+      ]
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "International Conference on Learning Representations (ICLR)",
+      "position": "Reviewer",
+      "startDate": "2026",
+      "endDate": "2026"
+    },
+    {
+      "organization": "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
+      "position": "Reviewer",
+      "startDate": "2025",
+      "endDate": "2025"
+    },
+    {
+      "organization": "IEEE International Conference on Robotics and Automation (ICRA)",
+      "position": "Reviewer",
+      "startDate": "2024",
+      "endDate": "2024"
+    },
+    {
+      "organization": "Data Structures, National Yang Ming Chiao Tung University",
+      "position": "Teaching Assistant",
+      "startDate": "2021",
+      "endDate": "2021"
     }
   ],
   "awards": [
     {
-      "title": "Top Entrance Scholarship",
-      "date": "2023-09-01",
-      "awarder": "National Yang Ming Chiao Tung University",
-      "url": "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/",
-      "summary": "Awarded for 'achieving first place in university admission.'"
+      "title": "TSMC Hackathon of AI Image Intelligence, 1st Place",
+      "awarder": "TSMC",
+      "date": "2023-03",
+      "summary": "1st place out of 50+ teams."
+    },
+    {
+      "title": "ICPC Asia Regional Contest, Taipei Site, Silver Award",
+      "awarder": "ICPC",
+      "date": "2021-11"
+    },
+    {
+      "title": "ICPC Asia Regional Contest, Taipei-Hsinchu Site, Silver Award",
+      "awarder": "ICPC",
+      "date": "2020-11"
     }
   ],
   "skills": [
     {
       "name": "Programming Languages",
-      "level": "Master",
       "icon": "fa-solid fa-hashtag",
-      "keywords": ["Python", "C/C++", "Latex", "Shell script", "HTML"]
+      "keywords": [
+        "C",
+        "C++",
+        "Python",
+        "Shell Script",
+        "LaTeX",
+        "HTML"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "Linux",
+        "Git",
+        "Docker"
+      ]
+    },
+    {
+      "name": "Knowledge",
+      "icon": "fa-solid fa-hashtag",
+      "keywords": [
+        "Machine Learning",
+        "Computer Vision",
+        "Vision-Language Models",
+        "Data Structures",
+        "Algorithms"
+      ]
     },
     {
       "name": "Frameworks & Tools",
-      "level": "Master",
       "icon": "fa-solid fa-hashtag",
-      "keywords": ["PyTorch", "OpenCV", "NumPy", "Pandas", "Git"]
-    }
-  ],
-  "certificates": [
-    {
-      "name": "A1/A3 UAV Pilot",
-      "date": "2023-04-01",
-      "issuer": "Switzerland",
-      "url": "https://example.com",
-      "icon": "fa-solid fa-clipboard-check"
-    },
-    {
-      "name": "A1/A3 UAV Pilot",
-      "date": "2023-03-08",
-      "issuer": "Germany",
-      "url": "https://example.com",
-      "icon": "fa-solid fa-clipboard-check"
-    }
-  ],
-  "volunteer": [
-    {
-      "organization": "The IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)",
-      "position": "Reviewer",
-      "url": "https://example.com",
-      "startDate": "2025-01-01",
-      "endDate": "2025-02-01"
-    },
-    {
-      "organization": "ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)",
-      "position": "Reviewer",
-      "url": "https://example.com",
-      "startDate": "2025-01-01",
-      "endDate": "2025-02-01"
-    },
-    {
-      "organization": "The IEEE International Conference on Robotics and Automation",
-      "position": "Reviewer",
-      "url": "https://example.com",
-      "startDate": "2024-09-01",
-      "endDate": "2024-10-01"
-    },
-    {
-      "organization": "Course of Data Structures @ NYCU",
-      "position": "Teaching Assistant",
-      "url": "https://example.com",
-      "startDate": "2021-09-01",
-      "endDate": "2022-01-31"
-    },
-    {
-      "organization": "High school Computer Software Design Club",
-      "position": "League Advisor",
-      "url": "https://example.com",
-      "startDate": "2020-09-01",
-      "endDate": "2022-06-01"
-    },
-    {
-      "organization": "AlgoSeacow - Algorithm/competition program cram school",
-      "position": "Tutor",
-      "url": "https://example.com",
-      "startDate": "2021-04-01",
-      "endDate": "2021-10-01"
-    }
-  ],
-  "languages": [
-    {
-      "language": "Chinese",
-      "fluency": "Native speaker",
-      "icon": ""
-    },
-    {
-      "language": "English",
-      "fluency": "Fluent",
-      "icon": ""
+      "keywords": [
+        "PyTorch",
+        "transformers",
+        "TensorFlow",
+        "Keras",
+        "OpenCV",
+        "NumPy",
+        "SciPy",
+        "CARLA"
+      ]
     }
   ]
 }
