@@ -7,7 +7,9 @@ _site
 .ruby-version
 .tweet-cache
 Gemfile.lock
-assets/libs/
+assets/libs/*
+!assets/libs/point2part/
+!assets/libs/draco/
 node_modules/
 vendor
 .idea

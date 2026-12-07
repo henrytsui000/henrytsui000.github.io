@@ -37,6 +37,15 @@
 <script defer src="{{ '/assets/js/common.js' | relative_url | bust_file_cache }}"></script>
 <script defer src="{{ '/assets/js/copy_code.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 
+<!-- Interactive Point2Part thumbnail -->
+<script
+  defer
+  src="{{ '/assets/libs/point2part/point2part.js' | relative_url | bust_file_cache }}"
+  data-viewer="{{ '/assets/libs/point2part/point2part_viewer.min.js' | relative_url | bust_file_cache }}"
+  data-model="{{ '/assets/models/point2part_room.glb' | relative_url | bust_file_cache }}"
+  data-draco="{{ '/assets/libs/draco/' | relative_url }}"
+></script>
+
 <!-- Jupyter Open External Links New Tab -->
 <script defer src="{{ '/assets/js/jupyter_new_tab.js' | relative_url | bust_file_cache }}"></script>
 
