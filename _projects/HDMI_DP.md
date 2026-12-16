@@ -1,9 +1,9 @@
 ---
 layout: page
-title: HDMI-DP
-description: Visual Models for Action Policies (I) — Humanoid Loco-Manipulation with Direct Perception
+title: "Visual Models for Action Policies (I)"
+description: "HDMI-DP: Humanoid Loco-Manipulation with Direct Perception"
 img: assets/img/projects/hdmi_dp.webp
-importance: 1
+importance: 0
 category: Work
 ---
 

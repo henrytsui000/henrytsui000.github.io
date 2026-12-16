@@ -660,6 +660,11 @@ footer.sticky-bottom {
     img {
       width: 100%;
     }
+
+    img.card-img-top {
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
   }
 
   .col {

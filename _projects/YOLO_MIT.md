@@ -3,7 +3,7 @@ layout: page
 title: YOLO-MIT
 description: An MIT-licensed implementation of YOLOv9, YOLOv7, and YOLO-RD
 img: assets/img/projects/yolo_mit.jpg
-importance: 4
+importance: 2
 category: Work
 related_publications: true
 ---
