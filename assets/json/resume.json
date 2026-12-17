@@ -77,6 +77,13 @@
   ],
   "publications": [
     {
+      "name": "Point2Part: Unified 3D Partitioning from Point Prompts",
+      "publisher": "ICLR 2027",
+      "releaseDate": "2026-09",
+      "url": "https://henrytsui000.github.io/Point2Part",
+      "summary": "Hao-Tang Tsui, Yu-Rou Tuan, Nicolás Ugrinovic, Takaaki Shiratori, Xiaoxuan Ma and Kris Kitani."
+    },
+    {
       "name": "Auditing VideoQA Benchmarks",
       "publisher": "Under review at CVPR 2027",
       "releaseDate": "2026-12",
@@ -89,13 +96,6 @@
       "releaseDate": "2026-12",
       "url": "https://lucytuan.github.io/SNAP3D/",
       "summary": "Yu-Rou Tuan, Hao-Tang Tsui, Nicolás Ugrinovic, Kris Kitani and Xiaoxuan Ma."
-    },
-    {
-      "name": "Point2Part: Unified 3D Partitioning from Point Prompts",
-      "publisher": "Under review at ICLR 2027",
-      "releaseDate": "2026-09",
-      "url": "https://henrytsui000.github.io/Point2Part",
-      "summary": "Hao-Tang Tsui, Yu-Rou Tuan, Nicolás Ugrinovic, Takaaki Shiratori, Xiaoxuan Ma and Kris Kitani."
     },
     {
       "name": "Σ StaDy4D: Towards Complete 4D Static-Dynamic Reconstruction with SIGMA",
