@@ -32,18 +32,19 @@
       {%- assign author_array_size = entry.author_array | size -%}
       {%- comment -%}
         Long author lists: first `max_author_limit` authors, a clickable "et al."
-        that reveals the middle authors, then the last (senior) author.
+        that reveals the middle authors, then the last `author_tail_limit` (senior) authors.
       {%- endcomment -%}
       {%- assign collapse_middle = false -%}
       {%- assign head_limit = author_array_size -%}
+      {%- assign tail_limit = site.author_tail_limit | default: 1 -%}
       {%- if site.max_author_limit -%}
-        {%- assign collapse_threshold = site.max_author_limit | plus: 1 -%}
+        {%- assign collapse_threshold = site.max_author_limit | plus: tail_limit -%}
         {%- if author_array_size > collapse_threshold -%}
           {%- assign collapse_middle = true -%}
           {%- assign head_limit = site.max_author_limit -%}
         {%- endif -%}
       {%- endif -%}
-      {%- assign last_index = author_array_size | minus: 1 -%}
+      {%- assign last_index = author_array_size | minus: tail_limit -%}
 
       {%- for author in entry.author_array -%}
         {%- assign idx = forloop.index0 -%}
@@ -101,7 +102,7 @@
 
         {%- if author_array_size > 1 -%}
           {%- if forloop.first == false -%}{%- if author_array_size == 2 -%}&nbsp;{%- else -%},&nbsp;{%- endif -%}{%- endif -%}
-          {%- if forloop.last and collapse_middle == false -%}and&nbsp;{%- endif -%}
+          {%- if forloop.last -%}{%- if collapse_middle == false or tail_limit > 1 -%}and&nbsp;{%- endif -%}{%- endif -%}
         {%- endif -%}
         {%- if author_is_self -%}
           <em>
