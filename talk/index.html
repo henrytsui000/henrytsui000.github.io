@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Scaling the Worlds AI Learns From — Hao-Tang Tsui</title>
+    <link rel="stylesheet" href="lib/reset.css" />
+    <link rel="stylesheet" href="lib/reveal.css" />
+    <link rel="stylesheet" href="talk.css" />
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <!-- 1 · Title ─────────────────────────────────────────── -->
+        <section class="title-slide" data-time="0:30">
+          <p class="kicker">PhD Interview</p>
+          <h1>Scaling the Worlds<br />AI Learns From</h1>
+          <p class="who"><strong>Hao-Tang (Henry) Tsui</strong><br />Master’s student, Carnegie Mellon University</p>
+          <div class="strip">
+            <img src="/assets/img/publication_preview/stady4d.webp" alt="" />
+            <img src="/assets/img/publication_preview/point2part.webp" alt="" />
+            <img src="/assets/img/publication_preview/snap3d.webp" alt="" />
+            <img src="/assets/img/publication_preview/auditvideoqa.webp" alt="" />
+          </div>
+          <aside class="notes">
+            Hi, I'm Henry, a master's student at CMU working with Kris Kitani and Deva Ramanan. In the next ~12 minutes I'll tell you what I want to do in my PhD and the work that led me there. Please interrupt me any time.
+          </aside>
+        </section>
+
+        <!-- 2 · Vision ────────────────────────────────────────── -->
+        <section data-time="1:00" class="center-v">
+          <h2>Images and videos show the world.<br /><span class="muted">They don't let a model explore beyond it.</span></h2>
+          <p class="goal">My goal: build visual models that <strong>construct digital worlds</strong> preserving the structure and physics of reality, and let AI <strong>learn from them at scale</strong>.</p>
+          <div class="two">
+            <div class="card">
+              <span class="num">1</span>
+              <h3>Construct</h3>
+              <p>Physically grounded, controllable 3D/4D worlds through reconstruction and generation</p>
+            </div>
+            <div class="card">
+              <span class="num">2</span>
+              <h3>Learn</h3>
+              <p>How learning from these worlds advances visual intelligence and generalization</p>
+            </div>
+          </div>
+          <aside class="notes">
+            One sentence takeaway. Images and videos are abundant, but they only record what happened: you can't walk behind the car or pick up the object. So instead of only reproducing appearance, I want to build worlds that keep the structure and physical behavior of reality, and then study what models learn from them. Two directions: constructing those worlds, and learning from them.
+          </aside>
+        </section>
+
+        <!-- 3 · Roadmap ───────────────────────────────────────── -->
+        <section data-time="1:00">
+          <h2>How my work builds toward this</h2>
+          <div class="road">
+            <div class="step">
+              <img src="/assets/img/publication_preview/stady4d.webp" alt="" />
+              <h3>Reconstruct</h3>
+              <p>the dynamic world</p>
+              <p class="paper">StaDy4D <span class="tag gold">CVPRW Best Paper</span></p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+              <img src="/assets/img/publication_preview/point2part.webp" alt="" />
+              <h3>Structure</h3>
+              <p>beneath the surface</p>
+              <p class="paper">Point2Part <span class="tag">ICLR 2027</span></p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+              <img src="/assets/img/publication_preview/snap3d.webp" alt="" />
+              <h3>Physics</h3>
+              <p>that actually holds</p>
+              <p class="paper">SNAP3D <span class="tag">3DV 2027</span></p>
+            </div>
+            <div class="arrow">→</div>
+            <div class="step">
+              <img src="/assets/img/publication_preview/auditvideoqa.webp" alt="" />
+              <h3>Measure</h3>
+              <p>what models learned</p>
+              <p class="paper">Auditing VideoQA <span class="tag grey">under review</span></p>
+            </div>
+          </div>
+          <p class="origin">Where it started — <strong>YOLO-RD</strong> (ICLR 2025): knowledge learned at scale, distilled into a compact dictionary, helps a small detector with &lt;1% extra parameters.</p>
+          <aside class="notes">
+            This is the whole talk on one slide. My belief in scale started with YOLO-RD at Academia Sinica: knowledge from large pretrained models, stored in a compact dictionary, improved a lightweight detector with under 1% extra parameters. That made me ask what else could be made available to models at scale, which led to worlds. First reconstruct the dynamic world, then model its structure, then make sure it's physically valid, and finally question how we measure progress. I'll go deep on two: Point2Part and StaDy4D.
+          </aside>
+        </section>
+
+        <!-- 4 · Point2Part: problem ───────────────────────────── -->
+        <section data-time="1:15">
+          <p class="kicker">Point2Part · first author · with Kris Kitani · <span class="accent">ICLR 2027</span></p>
+          <h2>Parts generated one by one<br />don't make an object</h2>
+          <div class="split dense">
+            <div class="todo">TODO figure: baseline output — parts overlap, leave gaps, lose the original shape</div>
+            <div>
+              <p>Standard formulation: 3D part generation = a set of <strong>independent</strong> shape-generation problems.</p>
+              <ul>
+                <li>parts overlap</li>
+                <li>parts leave gaps</li>
+                <li>the whole no longer matches the shape</li>
+              </ul>
+              <p class="insight">A limitation of the <strong>problem formulation</strong>, not only of generation quality.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            Parts matter for interaction: you grasp a handle, you open a drawer. Existing methods generate each part as its own shape. Show the failure: overlaps, gaps, the sum doesn't match the object. A better generator doesn't fix this, because nothing in the formulation says parts must tile the object. That's the key insight I want them to remember.
+          </aside>
+        </section>
+
+        <!-- 5 · Point2Part: method ────────────────────────────── -->
+        <section data-time="1:30">
+          <p class="kicker">Point2Part</p>
+          <h2>Reformulate: joint volumetric partitioning</h2>
+          <div class="split">
+            <div>
+              <ul class="big">
+                <li>Partition the object's volume <strong>jointly</strong>: parts can't overlap or leave gaps by construction</li>
+                <li>One <strong>unified latent space</strong> for all parts</li>
+                <li><strong>Point prompts</strong> say which part you want</li>
+                <li>One model for <strong>image → parts</strong> and <strong>3D → parts</strong></li>
+              </ul>
+            </div>
+            <div class="todo">TODO figure: method overview (from the paper)</div>
+          </div>
+          <aside class="notes">
+            Instead of generating parts independently, we partition the object's volume jointly, in one latent space, so consistency comes from the representation. A point prompt picks the part. The same framework handles image-to-part and 3D-to-part. [Say exactly what you designed and implemented here.]
+          </aside>
+        </section>
+
+        <!-- 6 · Point2Part: live demo ─────────────────────────── -->
+        <section data-time="1:15" data-demo="p2p" class="demo-slide">
+          <div class="demo-head">
+            <p class="kicker">Point2Part · live</p>
+            <p class="hint">drag to look · scroll to zoom · click a part</p>
+          </div>
+          <div id="p2p-stage" class="stage">
+            <img src="/assets/img/publication_preview/point2part.webp" alt="Point2Part results" class="fallback" />
+          </div>
+          <aside class="notes">
+            Every object in this room was split into parts by Point2Part, both from images (the framed pictures) and from meshes. Drag to look around, click a part to pull it out. Lesson: the right structured representation gives geometric consistency for free and handles different input conditions.
+          </aside>
+        </section>
+
+        <!-- 7 · StaDy4D: problem + insight ────────────────────── -->
+        <section data-time="1:30">
+          <p class="kicker">Σ StaDy4D · first author · <span class="gold-text">CVPR 2026 Workshop Best Paper</span></p>
+          <h2>Most of a dynamic scene isn't dynamic</h2>
+          <div class="split">
+            <img class="media" src="/assets/img/publication_preview/stady4d.webp" alt="StaDy4D" />
+            <div>
+              <p>4D reconstruction usually treats the <strong>whole scene</strong> as time-varying → distorted backgrounds, missing geometry behind moving objects.</p>
+              <p class="insight">Decompose a 4D scene into <strong>time-invariant geometry</strong> + <strong>time-varying objects</strong>.</p>
+              <p>Simplifies both reconstruction <em>and</em> evaluation.</p>
+            </div>
+          </div>
+          <aside class="notes">
+            Second deep dive. When a car drives by, existing methods entangle it with the road and buildings, so the background is distorted and what's behind the car is never recovered. But most of the scene doesn't move. So my question was: why treat everything as time-varying? Separate static geometry from dynamic objects.
+          </aside>
+        </section>
+
+        <!-- 8 · StaDy4D: data + SIGMA ─────────────────────────── -->
+        <section data-time="1:30">
+          <p class="kicker">Σ StaDy4D</p>
+          <h2>A world we control lets us measure what we couldn't</h2>
+          <div class="three">
+            <div class="card">
+              <h3>Paired data</h3>
+              <p>The same environments <strong>with and without</strong> dynamic objects → controlled comparisons and ground truth for what's hidden</p>
+            </div>
+            <div class="card">
+              <h3>SIGMA</h3>
+              <p>Explicitly separates dynamic components for 4D reconstruction</p>
+            </div>
+            <div class="card">
+              <h3>Real world</h3>
+              <p>Generalizes to real-world observations</p>
+            </div>
+          </div>
+          <p class="lesson">Lesson: controllable digital environments enable systematic experiments and supervision that is otherwise impossible to collect.</p>
+          <aside class="notes">
+            To test this, we built a paired dataset: same scenes, with and without moving objects. In the real world you can never film the same street twice with and without traffic, so this supervision only exists in a constructed world. That's the point that connects back to my vision. SIGMA separates the dynamic part, and it generalizes to real data. Won Best Paper at the GenRecon3D workshop. [Add one number or one qualitative comparison if you have it.]
+          </aside>
+        </section>
+
+        <!-- 9 · SNAP3D ─────────────────────────────────────────── -->
+        <section data-time="1:00">
+          <p class="kicker">SNAP3D · second author · <span class="accent">3DV 2027</span></p>
+          <h2>Fitting together isn’t standing up</h2>
+          <div class="split">
+            <div>
+              <p>Geometric reasoning + <strong>simulation-based optimization</strong> → physically assemblable parts.</p>
+              <p class="stat"><span>0%</span> → <span class="accent">95%</span><br /><small>gravity-stable assemblies</small></p>
+              <p>3D-printed and assembled <strong>without adhesives</strong>: from the digital world back to reality.</p>
+            </div>
+            <div class="stack">
+              <img class="media" src="/assets/img/publication_preview/snap3d.webp" alt="SNAP3D" />
+              <div class="todo small">TODO photo: a 3D-printed SNAP3D assembly</div>
+            </div>
+          </div>
+          <aside class="notes">
+            Point2Part makes parts that fit geometrically, but would they stand up? SNAP3D adds physics: simulation in the loop. Gravity-stable assemblies went from 0% to 95%, and we 3D-printed them and snapped them together without glue. [Say your specific role.]
+          </aside>
+        </section>
+
+        <!-- 10 · Auditing VideoQA ─────────────────────────────── -->
+        <section data-time="1:30">
+          <p class="kicker">Auditing VideoQA Benchmarks · first author · with Deva Ramanan · <span class="muted">under review</span></p>
+          <h2>Are we measuring the right thing?</h2>
+          <div class="split dense">
+            <div>
+              <p>Led a <strong>10-person team</strong> to audit widely used VideoQA benchmarks.</p>
+              <ul>
+                <li>Criteria from <strong>Grice's maxims</strong>: correct, unambiguous, and actually needs the video</li>
+                <li><strong>Over half</strong> of audited samples flawed in two widely used benchmarks</li>
+                <li>Re-evaluating <strong>20 VLMs</strong>: the #1 model changes on almost every benchmark</li>
+                <li><strong>VidCheck</strong>: a model trained on verified human labels to scale the audit</li>
+              </ul>
+            </div>
+            <img class="media" src="/assets/img/publication_preview/auditvideoqa.webp" alt="Leaderboard before and after removing flawed questions" />
+          </div>
+          <aside class="notes">
+            As models and their training worlds scale, we also need to trust how we measure them. With Deva, I led ten people auditing VideoQA benchmarks. We grounded "a good question" in Grice's maxims. Over half the samples we audited in two popular benchmarks had problems, and fixing them reshuffles the leaderboard. This taught me to look for fundamental but overlooked questions.
+          </aside>
+        </section>
+
+        <!-- 11 · First steps on "learn" ───────────────────────── -->
+        <section data-time="1:00">
+          <h2>First steps: acting from rendered pixels</h2>
+          <div class="two">
+            <div class="card img-card">
+              <img src="/assets/img/projects/let_him_cook.webp" alt="Let Him Cook" />
+              <h3>Let Him Cook</h3>
+              <p>RL agents in a rendered 3D kitchen, from <strong>pixels only</strong>, match agents given the game state. Their features predict the state just as the score takes off: <strong>perception comes first</strong>.</p>
+            </div>
+            <div class="card img-card">
+              <img src="/assets/img/projects/hdmi_dp.webp" alt="HDMI-DP" />
+              <h3>HDMI-DP</h3>
+              <p>A humanoid pushes boxes using <strong>egocentric perception</strong> instead of motion capture or privileged simulator state.</p>
+            </div>
+          </div>
+          <p class="lesson">Course projects, not papers — but they point at direction 2.</p>
+          <aside class="notes">
+            Direction 2, learning from these worlds, is where I have the least so far, so I want to be upfront: these are course projects. But they asked the right question. In a rendered game, agents trained from pixels alone match state-based agents, and the state becomes readable from their features right when performance takes off. That's the kind of question I want to study at scale.
+          </aside>
+        </section>
+
+        <!-- 12 · Future ────────────────────────────────────────── -->
+        <section data-time="1:30" class="center-v">
+          <h2>What I want to do next</h2>
+          <ol class="questions">
+            <li><strong>What makes a constructed world a good learning environment?</strong><br /><span class="muted">structure, physics, controllability — which ones matter, and for what?</span></li>
+            <li><strong>How do models benefit from learning in it?</strong><br /><span class="muted">generalization from constructed worlds to real observations</span></li>
+            <li><strong>Safer, scalable training and evaluation</strong><br /><span class="muted">before deployment in the real world</span></li>
+          </ol>
+          <aside class="notes">
+            [Make these concrete: for each question, one experiment you could start in year 1.] Long term, I want to lead research in visual and embodied intelligence, connecting advances in AI to real-world systems.
+          </aside>
+        </section>
+
+        <!-- 13 · Fit (per lab: ?lab=...) ───────────────────────── -->
+        <section data-time="1:00" class="fit">
+          <h2>Why <span data-fit="place">RI</span></h2>
+          <div data-fit-body></div>
+          <aside class="notes">Tailor per interviewer: open with ?lab=NAME. Mention one of their recent papers and how your work connects.</aside>
+        </section>
+
+        <!-- 14 · Thanks ────────────────────────────────────────── -->
+        <section class="title-slide end">
+          <h1>Thank you</h1>
+          <p class="who">henrytsui000.github.io</p>
+          <div class="strip">
+            <img src="/assets/img/publication_preview/stady4d.webp" alt="" />
+            <img src="/assets/img/publication_preview/point2part.webp" alt="" />
+            <img src="/assets/img/publication_preview/snap3d.webp" alt="" />
+            <img src="/assets/img/publication_preview/auditvideoqa.webp" alt="" />
+          </div>
+        </section>
+
+        <!-- Backup ─────────────────────────────────────────────── -->
+        <section class="backup">
+          <p class="kicker">Backup</p>
+          <h2>YOLO-RD: retriever–dictionary</h2>
+          <div class="split">
+            <div>
+              <p>Lightweight detectors only know what fits in their parameters; running large pretrained models at inference is too expensive.</p>
+              <p class="insight">Store knowledge from large pretrained features in a <strong>compact dictionary</strong>; the detector <strong>retrieves</strong> what's relevant.</p>
+              <p>Better detection with <strong>&lt;1% extra parameters</strong>. ICLR 2025, first author.</p>
+            </div>
+            <img class="media" src="/assets/img/publication_preview/YOLO-RD.png" alt="YOLO-RD" />
+          </div>
+        </section>
+
+        <section class="backup">
+          <p class="kicker">Backup</p>
+          <h2>TTSG: language-controlled traffic scenes</h2>
+          <div class="split">
+            <div>
+              <p>Natural-language descriptions control how simulated driving scenes unfold.</p>
+              <p>An early look at digital environments as a way to model dynamic worlds. CVPRW 2026.</p>
+            </div>
+            <img class="media" src="/assets/img/publication_preview/ttsg.webp" alt="TTSG" />
+          </div>
+        </section>
+      </div>
+      <div class="clock" aria-hidden="true"></div>
+    </div>
+
+    <script src="lib/reveal.js"></script>
+    <script src="lib/notes.js"></script>
+    <script src="talk.js"></script>
+  </body>
+</html>

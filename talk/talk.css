@@ -1,0 +1,357 @@
+/* Interview talk theme: light, one crimson accent (matches the SOP). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --ink: #16181d;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --soft: #f6f7f9;
+  --accent: #c41230;
+  --gold: #b8962e;
+}
+
+.reveal-viewport {
+  background: #fff;
+}
+.reveal {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 30px;
+  color: var(--ink);
+}
+.reveal .slides {
+  text-align: left;
+}
+.reveal .slides section {
+  height: 100%;
+  padding: 56px 72px !important;
+  box-sizing: border-box;
+}
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+}
+.reveal h1 {
+  font-size: 3em;
+  font-weight: 800;
+}
+.reveal h2 {
+  font-size: 1.75em;
+}
+.reveal h3 {
+  font-size: 1.05em;
+  margin-bottom: 0.3em;
+}
+.reveal p {
+  line-height: 1.45;
+  margin: 0 0 0.7em;
+}
+.reveal ul,
+.reveal ol {
+  margin: 0 0 0.7em 1.1em;
+  line-height: 1.45;
+}
+.reveal li {
+  margin-bottom: 0.35em;
+}
+.reveal strong {
+  font-weight: 700;
+}
+.muted {
+  color: var(--muted);
+}
+.accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+.gold-text {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.kicker {
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5em !important;
+}
+.insight {
+  border-left: 5px solid var(--accent);
+  padding: 0.2em 0 0.2em 0.7em;
+  font-size: 1.05em;
+}
+.goal {
+  font-size: 1.05em;
+  margin: 0.4em 0 1.2em !important;
+}
+.lesson,
+.origin {
+  font-size: 0.75em;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 0.6em;
+  margin-top: 0.8em !important;
+}
+
+/* layouts */
+.two,
+.three,
+.split,
+.road {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+}
+.two {
+  grid-template-columns: 1fr 1fr;
+}
+.three {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+}
+.split {
+  grid-template-columns: 1fr 1fr;
+}
+.road {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.card {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 22px 26px;
+  font-size: 0.85em;
+  position: relative;
+}
+.card p {
+  margin: 0;
+}
+.card .num {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  font-size: 2.2em;
+  font-weight: 800;
+  color: var(--line);
+}
+.img-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.step {
+  font-size: 0.72em;
+}
+.step img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin-bottom: 12px;
+}
+.step h3 {
+  font-size: 1.35em;
+  margin: 0;
+}
+.step p {
+  margin: 0 0 0.3em;
+  color: var(--muted);
+}
+.step .paper {
+  color: var(--ink);
+  font-weight: 600;
+  margin-top: 0.4em;
+}
+.arrow {
+  font-size: 1.4em;
+  color: var(--muted);
+  padding-top: 70px;
+}
+.tag {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 5px;
+  padding: 1px 7px;
+  margin-top: 4px;
+}
+.tag.gold {
+  background: var(--gold);
+}
+.tag.grey {
+  background: #9ca3af;
+}
+
+.media {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.1);
+}
+.stack {
+  display: grid;
+  gap: 16px;
+}
+.big li {
+  margin-bottom: 0.6em;
+}
+.stat {
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0.3em 0 0.5em !important;
+}
+.stat small {
+  font-size: 0.4em;
+  font-weight: 500;
+  color: var(--muted);
+}
+.questions li {
+  margin-bottom: 0.9em;
+}
+.questions .muted {
+  font-size: 0.8em;
+}
+
+/* placeholders to fill in */
+.todo {
+  border: 3px dashed #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+  border-radius: 12px;
+  padding: 24px;
+  font-size: 0.7em;
+  font-weight: 600;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.todo.small {
+  min-height: 120px;
+}
+
+/* title */
+.title-slide {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+.title-slide h1 {
+  margin-bottom: 0.4em;
+}
+.title-slide .who {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.title-slide .who strong {
+  color: var(--ink);
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 36px;
+}
+.strip img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* live 3D */
+.demo-slide {
+  display: flex !important;
+  flex-direction: column;
+  padding: 36px 48px !important;
+}
+.demo-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.demo-head .hint {
+  font-size: 0.55em;
+  color: var(--muted);
+  margin: 0;
+}
+.stage {
+  flex: 1;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e6e1;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+.stage .fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage.live .fallback {
+  display: none;
+}
+
+/* fit slide */
+.fit .people {
+  display: grid;
+  gap: 18px;
+}
+.fit .person {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  font-size: 0.85em;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.fit .person strong {
+  font-size: 1.05em;
+}
+
+/* elapsed-time clock, only in the presenter's own window (press T) */
+.clock {
+  position: absolute;
+  right: 18px;
+  bottom: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  display: none;
+}
+.show-clock .clock {
+  display: block;
+}
+
+.backup .kicker {
+  color: var(--accent);
+}
+
+.center-v {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+.split.dense {
+  font-size: 0.86em;
+}
